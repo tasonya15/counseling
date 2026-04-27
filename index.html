@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILXXX — カウンセリングシート</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:  #F4F3F0;
+    --gold:   #B8A882;
+    --gold2:  #D4C49A;
+    --gold-bg:#F0EBE1;
+    --charcoal:#1C1C1C;
+    --dark:   #2E2E2E;
+    --mid:    #5A5A5A;
+    --silver: #9A9A9A;
+    --light:  #C8C8C8;
+    --pale:   #EBEBEB;
+    --white:  #FFFFFF;
+    --black:  #0A0A0A;
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+input, textarea, select { max-width: 100%; }
+
+body {
+background: var(–cream);
+color: var(–dark);
+font-family: ‘Noto Sans JP’, sans-serif;
+font-weight: 300;
+min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+background: var(–black);
+padding: 18px 40px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+header::after {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0; right: 0;
+height: 2px;
+background: linear-gradient(90deg, var(–gold), var(–gold2), var(–gold));
+}
+.logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 300;
+color: var(–gold2);
+letter-spacing: 0.15em;
+}
+.header-sub {
+font-size: 11px;
+color: var(–silver);
+letter-spacing: 0.12em;
+}
+
+/* ── Progress bar ── */
+.progress-wrap {
+background: var(–pale);
+height: 3px;
+}
+.progress-bar {
+height: 100%;
+background: linear-gradient(90deg, var(–gold), var(–gold2));
+transition: width 0.5s ease;
+width: 0%;
+}
+
+/* ── Page title ── */
+.page-title {
+text-align: center;
+padding: 48px 20px 32px;
+}
+.page-title .en {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 11px;
+letter-spacing: 0.25em;
+color: var(–gold);
+display: block;
+margin-bottom: 10px;
+}
+.page-title h1 {
+font-family: ‘Noto Serif JP’, serif;
+font-size: 26px;
+font-weight: 300;
+color: var(–charcoal);
+letter-spacing: 0.1em;
+margin-bottom: 14px;
+}
+.page-title .consent-box {
+display: inline-block;
+background: var(–gold-bg);
+border-left: 2px solid var(–gold);
+padding: 10px 18px;
+font-size: 11px;
+color: var(–mid);
+line-height: 1.7;
+text-align: left;
+max-width: 480px;
+}
+
+/* ── Divider ── */
+.divider {
+width: 100%;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(–gold), var(–gold2), var(–gold), transparent);
+margin: 0 auto 0;
+}
+
+/* ── Main container ── */
+.container {
+max-width: 480px;
+margin: 0 auto;
+padding: 0 16px 80px;
+overflow-x: hidden;
+}
+
+/* ── Section ── */
+.section {
+margin-top: 48px;
+opacity: 0;
+transform: translateY(16px);
+animation: fadeUp 0.5s ease forwards;
+}
+.section:nth-child(1) { animation-delay: 0.05s; }
+.section:nth-child(2) { animation-delay: 0.1s; }
+.section:nth-child(3) { animation-delay: 0.15s; }
+.section:nth-child(4) { animation-delay: 0.2s; }
+.section:nth-child(5) { animation-delay: 0.25s; }
+.section:nth-child(6) { animation-delay: 0.3s; }
+.section:nth-child(7) { animation-delay: 0.35s; }
+.section:nth-child(8) { animation-delay: 0.4s; }
+.section:nth-child(9) { animation-delay: 0.45s; }
+.section:nth-child(10){ animation-delay: 0.5s; }
+@keyframes fadeUp {
+to { opacity:1; transform:translateY(0); }
+}
+
+.section-hdr {
+display: flex;
+align-items: flex-end;
+gap: 10px;
+margin-bottom: 22px;
+padding-bottom: 10px;
+border-bottom: 1px solid var(–pale);
+}
+.section-hdr::before {
+content: ‘’;
+display: block;
+width: 3px;
+height: 28px;
+background: var(–gold);
+flex-shrink: 0;
+}
+.section-hdr .texts { display:flex; flex-direction:column; gap:2px; }
+.section-hdr .en-label {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 10px;
+letter-spacing: 0.2em;
+color: var(–silver);
+}
+.section-hdr .ja-label {
+font-family: ‘Noto Serif JP’, serif;
+font-size: 15px;
+font-weight: 400;
+color: var(–charcoal);
+letter-spacing: 0.08em;
+}
+
+/* ── Question ── */
+.q-block {
+margin-bottom: 28px;
+}
+.q-label {
+font-size: 13px;
+color: var(–dark);
+margin-bottom: 12px;
+line-height: 1.6;
+font-weight: 400;
+}
+.q-label .required {
+color: var(–gold);
+font-size: 10px;
+margin-left: 6px;
+letter-spacing: 0.1em;
+}
+.q-note {
+font-size: 10.5px;
+color: var(–silver);
+margin-top: -8px;
+margin-bottom: 12px;
+}
+
+/* ── Menu cards ── */
+.menu-cards {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+width: 100%;
+}
+.menu-card {
+position: relative;
+cursor: pointer;
+}
+.menu-card input[type=“radio”] {
+position: absolute;
+opacity: 0;
+width: 0; height: 0;
+}
+.menu-card label {
+display: flex;
+flex-direction: column;
+gap: 4px;
+padding: 14px 16px;
+border: 1px solid var(–light);
+border-radius: 4px;
+background: var(–white);
+cursor: pointer;
+transition: all 0.2s;
+}
+.menu-card label .card-en {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 9.5px;
+letter-spacing: 0.15em;
+color: var(–gold);
+}
+.menu-card label .card-ja {
+font-size: 13px;
+color: var(–charcoal);
+}
+.menu-card input:checked + label {
+border-color: var(–gold);
+background: var(–gold-bg);
+box-shadow: inset 0 0 0 1px var(–gold);
+}
+.menu-card label:hover { border-color: var(–gold2); }
+
+/* ── Checkbox grid ── */
+.chk-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+}
+.chk-grid.col3 { grid-template-columns: repeat(3, 1fr); }
+.chk-item {
+position: relative;
+}
+.chk-item input[type=“checkbox”] {
+position: absolute; opacity:0; width:0; height:0;
+}
+.chk-item label {
+display: flex;
+align-items: center;
+gap: 9px;
+padding: 10px 13px;
+border: 1px solid var(–pale);
+border-radius: 3px;
+background: var(–white);
+cursor: pointer;
+font-size: 12.5px;
+color: var(–dark);
+transition: all 0.2s;
+line-height: 1.4;
+}
+.chk-item label::before {
+content: ‘’;
+flex-shrink: 0;
+width: 14px; height: 14px;
+border: 1px solid var(–light);
+border-radius: 2px;
+transition: all 0.2s;
+}
+.chk-item input:checked + label {
+border-color: var(–gold);
+background: var(–gold-bg);
+color: var(–charcoal);
+}
+.chk-item input:checked + label::before {
+background: var(–gold);
+border-color: var(–gold);
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 10 8’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cpath d=‘M1 4l3 3 5-6’ stroke=‘white’ stroke-width=‘1.5’ fill=‘none’ stroke-linecap=‘round’/%3E%3C/svg%3E”);
+background-size: 10px;
+background-position: center;
+background-repeat: no-repeat;
+}
+.chk-item label:hover { border-color: var(–gold2); }
+
+/* ── Radio pills ── */
+.radio-row {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+.radio-pill {
+position: relative;
+}
+.radio-pill input[type=“radio”] {
+position: absolute; opacity:0; width:0; height:0;
+}
+.radio-pill label {
+display: block;
+padding: 8px 16px;
+border: 1px solid var(–light);
+border-radius: 100px;
+background: var(–white);
+cursor: pointer;
+font-size: 12.5px;
+color: var(–mid);
+transition: all 0.2s;
+white-space: nowrap;
+}
+.radio-pill input:checked + label {
+background: var(–gold);
+border-color: var(–gold);
+color: var(–white);
+}
+.radio-pill label:hover { border-color: var(–gold2); color: var(–dark); }
+
+/* ── Scale ── */
+.scale-block { margin-bottom: 22px; }
+.scale-q {
+font-size: 12.5px;
+color: var(–dark);
+margin-bottom: 10px;
+line-height: 1.6;
+}
+.scale-opts {
+display: flex;
+gap: 6px;
+}
+.scale-opt { position:relative; flex:1; }
+.scale-opt input { position:absolute; opacity:0; width:0; height:0; }
+.scale-opt label {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+padding: 10px 4px 8px;
+border: 1px solid var(–pale);
+border-radius: 4px;
+background: var(–white);
+cursor: pointer;
+font-size: 14px;
+color: var(–mid);
+transition: all 0.2s;
+}
+.scale-opt label .scale-lbl {
+font-size: 9px;
+color: var(–silver);
+letter-spacing: 0.05em;
+}
+.scale-opt input:checked + label {
+background: var(–gold);
+border-color: var(–gold);
+color: var(–white);
+}
+.scale-opt input:checked + label .scale-lbl { color: rgba(255,255,255,0.7); }
+.scale-opt label:hover { border-color: var(–gold2); }
+
+/* ── Textarea ── */
+textarea {
+width: 100%;
+padding: 14px 16px;
+border: 1px solid var(–light);
+border-radius: 4px;
+background: var(–white);
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 13px;
+color: var(–dark);
+resize: vertical;
+outline: none;
+transition: border-color 0.2s;
+line-height: 1.7;
+}
+textarea:focus { border-color: var(–gold); }
+textarea::placeholder { color: var(–light); }
+
+/* ── Submit ── */
+.submit-area {
+margin-top: 56px;
+text-align: center;
+}
+.submit-note {
+font-size: 11px;
+color: var(–silver);
+margin-bottom: 20px;
+line-height: 1.8;
+}
+.btn-submit {
+display: inline-block;
+padding: 16px 56px;
+background: var(–black);
+color: var(–gold2);
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 15px;
+letter-spacing: 0.2em;
+border: none;
+cursor: pointer;
+position: relative;
+transition: all 0.3s;
+overflow: hidden;
+}
+.btn-submit::after {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0; right: 0;
+height: 2px;
+background: linear-gradient(90deg, var(–gold), var(–gold2));
+}
+.btn-submit:hover {
+background: var(–charcoal);
+letter-spacing: 0.25em;
+}
+
+/* ── Thank you screen ── */
+#thankyou {
+display: none;
+text-align: center;
+padding: 80px 24px;
+}
+#thankyou .ty-en {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 11px;
+letter-spacing: 0.3em;
+color: var(–gold);
+margin-bottom: 20px;
+}
+#thankyou h2 {
+font-family: ‘Noto Serif JP’, serif;
+font-size: 22px;
+font-weight: 300;
+color: var(–charcoal);
+margin-bottom: 16px;
+}
+#thankyou p {
+font-size: 13px;
+color: var(–mid);
+line-height: 2;
+}
+#thankyou .ty-deco {
+margin: 32px auto;
+width: 60px;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(–gold), transparent);
+}
+
+/* ── Responsive ── */
+@media(max-width:560px){
+.menu-cards { grid-template-columns: 1fr 1fr; }
+.chk-grid { grid-template-columns: 1fr; }
+.chk-grid.col3 { grid-template-columns: 1fr 1fr; }
+header { padding: 14px 20px; }
+.logo { font-size: 18px; }
+.page-title h1 { font-size: 21px; }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <span class="logo">SILXXX</span>
+  <span class="header-sub">COUNSELING SHEET</span>
+</header>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="page-title">
+  <span class="en">— BEAUTY &amp; INNER TRANSFORMATION —</span>
+  <h1>カウンセリングシート</h1>
+  <div class="consent-box">
+    当サロンではカルテ作成に自動文字起こしシステムを使用することがございます。<br>
+    ご記入内容はカルテ管理にのみ使用し、第三者への提供は一切行いません。<br>
+    安心してご記入ください。
+  </div>
+</div>
+<div class="divider" style="margin:28px auto;max-width:720px;padding:0 24px;"></div>
+
+<div class="container" id="formContainer">
+<form id="counselingForm" action="https://formspree.io/f/xojybbwa" method="POST">
+
+  <!-- ── 基本情報 ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">BASIC INFORMATION</span>
+        <span class="ja-label">基本情報</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">お名前<span class="required">必須</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <div style="font-size:11px;color:var(--silver);margin-bottom:6px;letter-spacing:0.05em;">姓</div>
+          <input type="text" name="lastName" required placeholder="山田" style="width:100%;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--silver);margin-bottom:6px;letter-spacing:0.05em;">名</div>
+          <input type="text" name="firstName" required placeholder="花子" style="width:100%;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+        </div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">ふりがな<span class="required">必須</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <div style="font-size:11px;color:var(--silver);margin-bottom:6px;">せい</div>
+          <input type="text" name="lastNameKana" required placeholder="やまだ" style="width:100%;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--silver);margin-bottom:6px;">めい</div>
+          <input type="text" name="firstNameKana" required placeholder="はなこ" style="width:100%;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+        </div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">生年月日<span class="required">必須</span></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input type="text" name="birthYear" placeholder="1990" maxlength="4" style="width:72px;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;text-align:center;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+        <span style="font-size:13px;color:var(--mid);">年</span>
+        <input type="text" name="birthMonth" placeholder="01" maxlength="2" style="width:48px;padding:12px 10px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;text-align:center;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+        <span style="font-size:13px;color:var(--mid);">月</span>
+        <input type="text" name="birthDay" placeholder="01" maxlength="2" style="width:48px;padding:12px 10px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;text-align:center;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+        <span style="font-size:13px;color:var(--mid);">日</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">ご住所<span class="required">必須</span></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="font-size:13px;color:var(--mid);">〒</span>
+        <input type="text" id="postalCode" name="postalCode" placeholder="0000000" maxlength="7" inputmode="numeric"
+          style="width:110px;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'"
+          oninput="zipLookup(this.value)">
+        <span id="zipStatus" style="font-size:11px;color:var(--silver);"></span>
+      </div>
+      <input type="text" id="addressAuto" name="addressPrefCity" placeholder="都道府県・市区町村（自動入力）" readonly
+        style="width:100%;padding:12px 14px;border:1px solid var(--pale);border-radius:4px;background:var(--gold-bg);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--mid);outline:none;margin-bottom:8px;display:block;">
+      <input type="text" id="addressDetail" name="addressDetail" placeholder="番地・建物名・部屋番号"
+        style="width:100%;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border-color 0.2s;"
+        onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+    </div>
+    <div class="q-block">
+      <div class="q-label">ご連絡先（電話番号）<span class="required">必須</span></div>
+      <input type="tel" name="phone" required placeholder="090-0000-0000" style="width:100%;max-width:260px;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+    </div>
+    <div class="q-block">
+      <div class="q-label">ご職業</div>
+      <input type="text" name="occupation" placeholder="会社員、自営業、主婦 など" style="width:100%;padding:12px 14px;border:1px solid var(--light);border-radius:4px;background:var(--white);font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--dark);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--light)'">
+    </div>
+  </div>
+
+  <!-- ── 施術メニュー ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">TODAY'S TREATMENT</span>
+        <span class="ja-label">本日の施術メニュー</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">ご希望の施術をお選びください<span class="required">必須</span></div>
+      <div class="menu-cards">
+        <div class="menu-card">
+          <input type="radio" name="menu" id="m1" value="ワックス脱毛">
+          <label for="m1"><span class="card-en">Wax Hair Removal</span><span class="card-ja">ワックス脱毛</span></label>
+        </div>
+        <div class="menu-card">
+          <input type="radio" name="menu" id="m2" value="光脱毛">
+          <label for="m2"><span class="card-en">IPL Hair Removal</span><span class="card-ja">光脱毛</span></label>
+        </div>
+        <div class="menu-card">
+          <input type="radio" name="menu" id="m3" value="色素沈着改善（ローマピンク）">
+          <label for="m3"><span class="card-en">Pigmentation / Roma Pink</span><span class="card-ja">色素沈着改善（ローマピンク）</span></label>
+        </div>
+        <div class="menu-card">
+          <input type="radio" name="menu" id="m4" value="相談して決めたい">
+          <label for="m4"><span class="card-en">Consultation</span><span class="card-ja">相談して決めたい</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 気になる部位 ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">CONCERN MAPPING</span>
+        <span class="ja-label">気になる部位</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">気になる部位をすべて選んでください<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="p1" name="parts" value="Vライン（正面）"><label for="p1">Vライン（正面）</label></div>
+        <div class="chk-item"><input type="checkbox" id="p2" name="parts" value="Iライン（縦）"><label for="p2">Iライン（縦）</label></div>
+        <div class="chk-item"><input type="checkbox" id="p3" name="parts" value="Oライン（お尻）"><label for="p3">Oライン（お尻）</label></div>
+        <div class="chk-item"><input type="checkbox" id="p4" name="parts" value="脇（わき）"><label for="p4">脇（わき）</label></div>
+        <div class="chk-item"><input type="checkbox" id="p5" name="parts" value="腕・ひじまわり"><label for="p5">腕・ひじまわり</label></div>
+        <div class="chk-item"><input type="checkbox" id="p6" name="parts" value="ひざまわり"><label for="p6">ひざまわり</label></div>
+        <div class="chk-item"><input type="checkbox" id="p7" name="parts" value="すね・ふくらはぎ"><label for="p7">すね・ふくらはぎ</label></div>
+        <div class="chk-item"><input type="checkbox" id="p8" name="parts" value="太もも"><label for="p8">太もも</label></div>
+        <div class="chk-item"><input type="checkbox" id="p9" name="parts" value="背中・うなじ"><label for="p9">背中・うなじ</label></div>
+        <div class="chk-item"><input type="checkbox" id="p10" name="parts" value="顔（産毛含む）"><label for="p10">顔（産毛含む）</label></div>
+        <div class="chk-item"><input type="checkbox" id="p11" name="parts" value="お腹まわり"><label for="p11">お腹まわり</label></div>
+        <div class="chk-item"><input type="checkbox" id="p12" name="parts" value="その他"><label for="p12">その他</label></div>
+      </div>
+    </div>
+    <div class="q-block" id="parts-other-block" style="display:none;">
+      <div class="q-label">その他の部位をご記入ください</div>
+      <textarea name="partsOther" rows="2" placeholder="自由にご記入ください"></textarea>
+    </div>
+  </div>
+
+  <!-- ── お体の状態チェック ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">BODY HEALTH CHECK</span>
+        <span class="ja-label">お体の状態チェック</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">該当するものをすべて選んでください<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="b1" name="body" value="日焼け（直近1ヶ月）"><label for="b1">日焼け（直近1ヶ月）</label></div>
+        <div class="chk-item"><input type="checkbox" id="b2" name="body" value="アトピー・皮膚疾患"><label for="b2">アトピー・皮膚疾患</label></div>
+        <div class="chk-item"><input type="checkbox" id="b3" name="body" value="ケロイド体質"><label for="b3">ケロイド体質</label></div>
+        <div class="chk-item"><input type="checkbox" id="b4" name="body" value="金属アレルギー"><label for="b4">金属アレルギー</label></div>
+        <div class="chk-item"><input type="checkbox" id="b5" name="body" value="食物アレルギー"><label for="b5">食物アレルギー</label></div>
+        <div class="chk-item"><input type="checkbox" id="b6" name="body" value="薬の服用（現在）"><label for="b6">薬の服用（現在）</label></div>
+        <div class="chk-item"><input type="checkbox" id="b7" name="body" value="妊娠・授乳中"><label for="b7">妊娠・授乳中</label></div>
+      </div>
+    </div>
+    <div class="q-block" id="allergy-detail" style="display:none;">
+      <div class="q-label">食物アレルギーの内容をご記入ください</div>
+      <textarea name="allergyDetail" rows="2" placeholder="例：えび、そば、落花生 など"></textarea>
+    </div>
+    <div class="q-block" id="med-detail" style="display:none;">
+      <div class="q-label">服用中のお薬をご記入ください</div>
+      <textarea name="medDetail" rows="2" placeholder="薬品名や種類をご記入ください"></textarea>
+    </div>
+  </div>
+
+  <!-- ── ライフスタイルチェック ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">LIFESTYLE CHECK</span>
+        <span class="ja-label">ライフスタイルチェック</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">運動習慣</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="exercise" id="ex1" value="ほぼ毎日"><label for="ex1">ほぼ毎日</label></div>
+        <div class="radio-pill"><input type="radio" name="exercise" id="ex2" value="週2〜3回"><label for="ex2">週2〜3回</label></div>
+        <div class="radio-pill"><input type="radio" name="exercise" id="ex3" value="週1回程度"><label for="ex3">週1回程度</label></div>
+        <div class="radio-pill"><input type="radio" name="exercise" id="ex4" value="ほとんどしない"><label for="ex4">ほとんどしない</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">入浴習慣</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="bath" id="ba1" value="毎日湯船"><label for="ba1">毎日湯船</label></div>
+        <div class="radio-pill"><input type="radio" name="bath" id="ba2" value="シャワーのみ"><label for="ba2">シャワーのみ</label></div>
+        <div class="radio-pill"><input type="radio" name="bath" id="ba3" value="週数回湯船"><label for="ba3">週数回湯船</label></div>
+        <div class="radio-pill"><input type="radio" name="bath" id="ba4" value="入浴剤使用"><label for="ba4">入浴剤使用</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">睡眠の質</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="sleep" id="sl1" value="よく眠れる"><label for="sl1">よく眠れる</label></div>
+        <div class="radio-pill"><input type="radio" name="sleep" id="sl2" value="やや浅い"><label for="sl2">やや浅い</label></div>
+        <div class="radio-pill"><input type="radio" name="sleep" id="sl3" value="眠れない"><label for="sl3">眠れない</label></div>
+        <div class="radio-pill"><input type="radio" name="sleep" id="sl4" value="夢が多い"><label for="sl4">夢が多い</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">水分摂取（1日）</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="water" id="wa1" value="1L未満"><label for="wa1">1L未満</label></div>
+        <div class="radio-pill"><input type="radio" name="water" id="wa2" value="1〜1.5L"><label for="wa2">1〜1.5L</label></div>
+        <div class="radio-pill"><input type="radio" name="water" id="wa3" value="1.5〜2L"><label for="wa3">1.5〜2L</label></div>
+        <div class="radio-pill"><input type="radio" name="water" id="wa4" value="2L以上"><label for="wa4">2L以上</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">便秘について</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="constipation" id="co1" value="ほぼない"><label for="co1">ほぼない</label></div>
+        <div class="radio-pill"><input type="radio" name="constipation" id="co2" value="時々ある"><label for="co2">時々ある</label></div>
+        <div class="radio-pill"><input type="radio" name="constipation" id="co3" value="慢性的"><label for="co3">慢性的</label></div>
+        <div class="radio-pill"><input type="radio" name="constipation" id="co4" value="メンタルで波がある"><label for="co4">メンタルで波がある</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">最近のストレス度</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="stress" id="st1" value="かなり高い"><label for="st1">かなり高い</label></div>
+        <div class="radio-pill"><input type="radio" name="stress" id="st2" value="やや高い"><label for="st2">やや高い</label></div>
+        <div class="radio-pill"><input type="radio" name="stress" id="st3" value="ふつう"><label for="st3">ふつう</label></div>
+        <div class="radio-pill"><input type="radio" name="stress" id="st4" value="低い"><label for="st4">低い</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── スキンケア習慣 ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">SKINCARE ROUTINE</span>
+        <span class="ja-label">スキンケア習慣</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">洗顔・クレンジング</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="cleanse" id="cl1" value="毎日（朝夜）"><label for="cl1">毎日（朝夜）</label></div>
+        <div class="radio-pill"><input type="radio" name="cleanse" id="cl2" value="毎日（夜のみ）"><label for="cl2">毎日（夜のみ）</label></div>
+        <div class="radio-pill"><input type="radio" name="cleanse" id="cl3" value="週数回"><label for="cl3">週数回</label></div>
+        <div class="radio-pill"><input type="radio" name="cleanse" id="cl4" value="ほぼしない"><label for="cl4">ほぼしない</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">保湿ケア</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="moisture" id="moist1" value="毎日欠かさず"><label for="moist1">毎日欠かさず</label></div>
+        <div class="radio-pill"><input type="radio" name="moisture" id="moist2" value="時々する"><label for="moist2">時々する</label></div>
+        <div class="radio-pill"><input type="radio" name="moisture" id="moist3" value="ほとんどしない"><label for="moist3">ほとんどしない</label></div>
+        <div class="radio-pill"><input type="radio" name="moisture" id="moist4" value="施術部位のみ"><label for="moist4">施術部位のみ</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">日焼け止め</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="sunscreen" id="su1" value="毎日使用"><label for="su1">毎日使用</label></div>
+        <div class="radio-pill"><input type="radio" name="sunscreen" id="su2" value="外出時のみ"><label for="su2">外出時のみ</label></div>
+        <div class="radio-pill"><input type="radio" name="sunscreen" id="su3" value="ほぼ使わない"><label for="su3">ほぼ使わない</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">現在の自己処理方法<span class="required">複数可</span></div>
+      <div class="chk-grid col3">
+        <div class="chk-item"><input type="checkbox" id="sk1" name="selfcare" value="カミソリ"><label for="sk1">カミソリ</label></div>
+        <div class="chk-item"><input type="checkbox" id="sk2" name="selfcare" value="電気シェーバー"><label for="sk2">電気シェーバー</label></div>
+        <div class="chk-item"><input type="checkbox" id="sk3" name="selfcare" value="毛抜き"><label for="sk3">毛抜き</label></div>
+        <div class="chk-item"><input type="checkbox" id="sk4" name="selfcare" value="除毛クリーム"><label for="sk4">除毛クリーム</label></div>
+        <div class="chk-item"><input type="checkbox" id="sk5" name="selfcare" value="していない"><label for="sk5">していない</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── デリケートゾーンのお悩み ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">PRIVATE ZONE CONCERNS</span>
+        <span class="ja-label">デリケートゾーンのお悩み</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">気になるものをすべて選んでください<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="dz1" name="delicate" value="黒ずみ・色素沈着が気になる"><label for="dz1">黒ずみ・色素沈着が気になる</label></div>
+        <div class="chk-item"><input type="checkbox" id="dz2" name="delicate" value="ニオイが気になる"><label for="dz2">ニオイが気になる</label></div>
+        <div class="chk-item"><input type="checkbox" id="dz3" name="delicate" value="かゆみ・乾燥がある"><label for="dz3">かゆみ・乾燥がある</label></div>
+        <div class="chk-item"><input type="checkbox" id="dz4" name="delicate" value="たるみ・ハリのなさが気になる"><label for="dz4">たるみ・ハリのなさが気になる</label></div>
+        <div class="chk-item"><input type="checkbox" id="dz5" name="delicate" value="自己処理後の肌荒れ"><label for="dz5">自己処理後の肌荒れ</label></div>
+        <div class="chk-item"><input type="checkbox" id="dz6" name="delicate" value="パートナーが見た印象が気になる"><label for="dz6">パートナーが見た印象が気になる</label></div>
+        <div class="chk-item"><input type="checkbox" id="dz7" name="delicate" value="機能面の違和感（分泌物など）"><label for="dz7">機能面の違和感（分泌物など）</label></div>
+        <div class="chk-item"><input type="checkbox" id="dz8" name="delicate" value="特に気になることはない"><label for="dz8">特に気になることはない</label></div>
+        <div class="chk-item"><input type="checkbox" id="dz9" name="delicate" value="その他"><label for="dz9">その他</label></div>
+      </div>
+    </div>
+    <div class="q-block" id="dz-other-block" style="display:none;">
+      <div class="q-label">その他の内容をご記入ください</div>
+      <textarea name="delicateOther" rows="2" placeholder="自由にご記入ください"></textarea>
+    </div>
+  </div>
+
+  <!-- ── 過去の施術経験 ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">TREATMENT HISTORY</span>
+        <span class="ja-label">過去の施術経験</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">脱毛サロン・クリニックの経験</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="depilHistory" id="dh1" value="初めて"><label for="dh1">初めて</label></div>
+        <div class="radio-pill"><input type="radio" name="depilHistory" id="dh2" value="1〜2回"><label for="dh2">1〜2回</label></div>
+        <div class="radio-pill"><input type="radio" name="depilHistory" id="dh3" value="3〜5回"><label for="dh3">3〜5回</label></div>
+        <div class="radio-pill"><input type="radio" name="depilHistory" id="dh4" value="6回以上"><label for="dh4">6回以上</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">エステ・美容施術の経験</div>
+      <div class="radio-row">
+        <div class="radio-pill"><input type="radio" name="estheHistory" id="eh1" value="ほぼない"><label for="eh1">ほぼない</label></div>
+        <div class="radio-pill"><input type="radio" name="estheHistory" id="eh2" value="年1〜2回"><label for="eh2">年1〜2回</label></div>
+        <div class="radio-pill"><input type="radio" name="estheHistory" id="eh3" value="月1回程度"><label for="eh3">月1回程度</label></div>
+        <div class="radio-pill"><input type="radio" name="estheHistory" id="eh4" value="定期的に通っている"><label for="eh4">定期的に通っている</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">以前の施術で気になったこと<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="tr1" name="trHistory" value="痛みが強かった"><label for="tr1">痛みが強かった</label></div>
+        <div class="chk-item"><input type="checkbox" id="tr2" name="trHistory" value="効果が出なかった"><label for="tr2">効果が出なかった</label></div>
+        <div class="chk-item"><input type="checkbox" id="tr3" name="trHistory" value="肌荒れした"><label for="tr3">肌荒れした</label></div>
+        <div class="chk-item"><input type="checkbox" id="tr4" name="trHistory" value="担当者との相性"><label for="tr4">担当者との相性</label></div>
+        <div class="chk-item"><input type="checkbox" id="tr5" name="trHistory" value="料金が高かった"><label for="tr5">料金が高かった</label></div>
+        <div class="chk-item"><input type="checkbox" id="tr6" name="trHistory" value="特になし"><label for="tr6">特になし</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">今回の来店のきっかけ<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="vi1" name="visit" value="Google検索"><label for="vi1">Google検索</label></div>
+        <div class="chk-item"><input type="checkbox" id="vi2" name="visit" value="ブログ・アメブロ"><label for="vi2">ブログ・アメブロ</label></div>
+        <div class="chk-item"><input type="checkbox" id="vi3" name="visit" value="Instagram"><label for="vi3">Instagram</label></div>
+        <div class="chk-item"><input type="checkbox" id="vi4" name="visit" value="友人・知人の紹介"><label for="vi4">友人・知人の紹介</label></div>
+        <div class="chk-item"><input type="checkbox" id="vi5" name="visit" value="以前通っていた"><label for="vi5">以前通っていた</label></div>
+      </div>
+    </div>
+    <div class="q-block" id="referral-detail" style="display:none;">
+      <div class="q-label">ご紹介者のお名前</div>
+      <textarea name="referralName" rows="1" placeholder="〇〇 さん"></textarea>
+    </div>
+  </div>
+
+  <!-- ── なりたい自分 ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">INNER TRANSFORMATION</span>
+        <span class="ja-label">あなたの「なりたい」を教えてください</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">施術後、どんな自分になりたいですか？<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="id1" name="ideal" value="自信を持って水着・ショートパンツを着たい"><label for="id1">自信を持って水着・ショートパンツを着たい</label></div>
+        <div class="chk-item"><input type="checkbox" id="id2" name="ideal" value="パートナー・家族に見せても恥ずかしくない肌になりたい"><label for="id2">パートナー・家族に見せても恥ずかしくない肌になりたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="id3" name="ideal" value="脚や腕を気にせず好きな服を選びたい"><label for="id3">脚や腕を気にせず好きな服を選びたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="id4" name="ideal" value="毎朝の自己処理から解放されたい"><label for="id4">毎朝の自己処理から解放されたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="id5" name="ideal" value="温泉・スパに気軽に行けるようになりたい"><label for="id5">温泉・スパに気軽に行けるようになりたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="id6" name="ideal" value="鏡を見るのが楽しみになりたい"><label for="id6">鏡を見るのが楽しみになりたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="id7" name="ideal" value="スポーツ・ジムに集中できるようになりたい"><label for="id7">スポーツ・ジムに集中できるようになりたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="id8" name="ideal" value="その他"><label for="id8">その他</label></div>
+      </div>
+    </div>
+    <div class="q-block" id="ideal-other-block" style="display:none;">
+      <div class="q-label">その他の内容をご記入ください</div>
+      <textarea name="idealOther" rows="2" placeholder="自由にご記入ください"></textarea>
+    </div>
+    <div class="q-block">
+      <div class="q-label">このお悩みを意識し始めたきっかけ<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="tg1" name="trigger" value="子どもの頃からずっと気になっていた"><label for="tg1">子どもの頃からずっと気になっていた</label></div>
+        <div class="chk-item"><input type="checkbox" id="tg2" name="trigger" value="パートナーができてから意識するようになった"><label for="tg2">パートナーができてから意識するようになった</label></div>
+        <div class="chk-item"><input type="checkbox" id="tg3" name="trigger" value="水着・短い服を着る機会があった"><label for="tg3">水着・短い服を着る機会があった</label></div>
+        <div class="chk-item"><input type="checkbox" id="tg4" name="trigger" value="スポーツ・ジム通いを始めた"><label for="tg4">スポーツ・ジム通いを始めた</label></div>
+        <div class="chk-item"><input type="checkbox" id="tg5" name="trigger" value="友人・同僚と比べて気になった"><label for="tg5">友人・同僚と比べて気になった</label></div>
+        <div class="chk-item"><input type="checkbox" id="tg6" name="trigger" value="SNSの投稿を見て"><label for="tg6">SNSの投稿を見て</label></div>
+        <div class="chk-item"><input type="checkbox" id="tg7" name="trigger" value="年齢とともに気になり始めた"><label for="tg7">年齢とともに気になり始めた</label></div>
+        <div class="chk-item"><input type="checkbox" id="tg8" name="trigger" value="その他"><label for="tg8">その他</label></div>
+      </div>
+    </div>
+    <div class="q-block" id="trigger-other-block" style="display:none;">
+      <div class="q-label">その他のきっかけをご記入ください</div>
+      <textarea name="triggerOther" rows="2" placeholder="自由にご記入ください"></textarea>
+    </div>
+  </div>
+
+  <!-- ── 心理スケール ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">INNER AWARENESS SCALE</span>
+        <span class="ja-label">心理・感情スケール</span>
+      </div>
+    </div>
+    <p class="q-note" style="margin-bottom:20px;">今のご自身に最も近い数字を選んでください　1 ＝ まったくない　→　5 ＝ いつも感じる</p>
+
+```
+<div class="scale-block">
+  <div class="scale-q">他者の視線が気になって、着たい服を諦めたことがある</div>
+  <div class="scale-opts">
+    <div class="scale-opt"><input type="radio" name="sc1" id="sc1-1" value="1"><label for="sc1-1">1<span class="scale-lbl">まったく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc1" id="sc1-2" value="2"><label for="sc1-2">2<span class="scale-lbl">少し</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc1" id="sc1-3" value="3"><label for="sc1-3">3<span class="scale-lbl">時々</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc1" id="sc1-4" value="4"><label for="sc1-4">4<span class="scale-lbl">よく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc1" id="sc1-5" value="5"><label for="sc1-5">5<span class="scale-lbl">いつも</span></label></div>
+  </div>
+</div>
+<div class="scale-block">
+  <div class="scale-q">自分の肌を隠すために工夫している（重ね着・ストッキングなど）</div>
+  <div class="scale-opts">
+    <div class="scale-opt"><input type="radio" name="sc2" id="sc2-1" value="1"><label for="sc2-1">1<span class="scale-lbl">まったく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc2" id="sc2-2" value="2"><label for="sc2-2">2<span class="scale-lbl">少し</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc2" id="sc2-3" value="3"><label for="sc2-3">3<span class="scale-lbl">時々</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc2" id="sc2-4" value="4"><label for="sc2-4">4<span class="scale-lbl">よく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc2" id="sc2-5" value="5"><label for="sc2-5">5<span class="scale-lbl">いつも</span></label></div>
+  </div>
+</div>
+<div class="scale-block">
+  <div class="scale-q">鏡や写真に映る自分の肌が気になり、憂鬱になることがある</div>
+  <div class="scale-opts">
+    <div class="scale-opt"><input type="radio" name="sc3" id="sc3-1" value="1"><label for="sc3-1">1<span class="scale-lbl">まったく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc3" id="sc3-2" value="2"><label for="sc3-2">2<span class="scale-lbl">少し</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc3" id="sc3-3" value="3"><label for="sc3-3">3<span class="scale-lbl">時々</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc3" id="sc3-4" value="4"><label for="sc3-4">4<span class="scale-lbl">よく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc3" id="sc3-5" value="5"><label for="sc3-5">5<span class="scale-lbl">いつも</span></label></div>
+  </div>
+</div>
+<div class="scale-block">
+  <div class="scale-q">肌への自信のなさが、自己肯定感に影響していると感じる</div>
+  <div class="scale-opts">
+    <div class="scale-opt"><input type="radio" name="sc4" id="sc4-1" value="1"><label for="sc4-1">1<span class="scale-lbl">まったく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc4" id="sc4-2" value="2"><label for="sc4-2">2<span class="scale-lbl">少し</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc4" id="sc4-3" value="3"><label for="sc4-3">3<span class="scale-lbl">時々</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc4" id="sc4-4" value="4"><label for="sc4-4">4<span class="scale-lbl">よく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc4" id="sc4-5" value="5"><label for="sc4-5">5<span class="scale-lbl">いつも</span></label></div>
+  </div>
+</div>
+<div class="scale-block">
+  <div class="scale-q">「本当はもっとこうしたい」という気持ちを後回しにしている</div>
+  <div class="scale-opts">
+    <div class="scale-opt"><input type="radio" name="sc5" id="sc5-1" value="1"><label for="sc5-1">1<span class="scale-lbl">まったく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc5" id="sc5-2" value="2"><label for="sc5-2">2<span class="scale-lbl">少し</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc5" id="sc5-3" value="3"><label for="sc5-3">3<span class="scale-lbl">時々</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc5" id="sc5-4" value="4"><label for="sc5-4">4<span class="scale-lbl">よく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc5" id="sc5-5" value="5"><label for="sc5-5">5<span class="scale-lbl">いつも</span></label></div>
+  </div>
+</div>
+<div class="scale-block">
+  <div class="scale-q">自分の魅力や強みがわからない、または活かせていない</div>
+  <div class="scale-opts">
+    <div class="scale-opt"><input type="radio" name="sc6" id="sc6-1" value="1"><label for="sc6-1">1<span class="scale-lbl">まったく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc6" id="sc6-2" value="2"><label for="sc6-2">2<span class="scale-lbl">少し</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc6" id="sc6-3" value="3"><label for="sc6-3">3<span class="scale-lbl">時々</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc6" id="sc6-4" value="4"><label for="sc6-4">4<span class="scale-lbl">よく</span></label></div>
+    <div class="scale-opt"><input type="radio" name="sc6" id="sc6-5" value="5"><label for="sc6-5">5<span class="scale-lbl">いつも</span></label></div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ── 今日の気分 ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">TODAY'S MOOD</span>
+        <span class="ja-label">今日の気分・テンション</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">今日の気分に近いものを選んでください<span class="required">複数可</span></div>
+      <div class="chk-grid col3">
+        <div class="chk-item"><input type="checkbox" id="mo1" name="mood" value="ワクワクしている！"><label for="mo1">ワクワクしている！</label></div>
+        <div class="chk-item"><input type="checkbox" id="mo2" name="mood" value="少し緊張している"><label for="mo2">少し緊張している</label></div>
+        <div class="chk-item"><input type="checkbox" id="mo3" name="mood" value="リラックスしたい"><label for="mo3">リラックスしたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="mo4" name="mood" value="疲れている"><label for="mo4">疲れている</label></div>
+        <div class="chk-item"><input type="checkbox" id="mo5" name="mood" value="不安がある"><label for="mo5">不安がある</label></div>
+        <div class="chk-item"><input type="checkbox" id="mo6" name="mood" value="なんとなく来てみた"><label for="mo6">なんとなく来てみた</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">「今の自分の充実度」に点数をつけるなら？</div>
+      <div class="scale-opts" style="gap:4px;">
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu1" value="1"><label for="fu1">1<span class="scale-lbl">低い</span></label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu2" value="2"><label for="fu2">2</label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu3" value="3"><label for="fu3">3</label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu4" value="4"><label for="fu4">4</label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu5" value="5"><label for="fu5">5</label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu6" value="6"><label for="fu6">6</label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu7" value="7"><label for="fu7">7</label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu8" value="8"><label for="fu8">8</label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu9" value="9"><label for="fu9">9</label></div>
+        <div class="scale-opt"><input type="radio" name="fulfillment" id="fu10" value="10"><label for="fu10">10<span class="scale-lbl">高い</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── これからの自分 ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">ABOUT YOUR FUTURE SELF</span>
+        <span class="ja-label">これからの自分について</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">今年、自分のために新しく始めたいことは？<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="fu_1" name="future" value="スキンケア・美容を見直したい"><label for="fu_1">スキンケア・美容を見直したい</label></div>
+        <div class="chk-item"><input type="checkbox" id="fu_2" name="future" value="ファッションをもっと楽しみたい"><label for="fu_2">ファッションをもっと楽しみたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="fu_3" name="future" value="体を動かす習慣をつけたい"><label for="fu_3">体を動かす習慣をつけたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="fu_4" name="future" value="食生活を整えたい"><label for="fu_4">食生活を整えたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="fu_5" name="future" value="自分の時間・趣味を増やしたい"><label for="fu_5">自分の時間・趣味を増やしたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="fu_6" name="future" value="メンタル・内面を整えたい"><label for="fu_6">メンタル・内面を整えたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="fu_7" name="future" value="人間関係をシンプルにしたい"><label for="fu_7">人間関係をシンプルにしたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="fu_8" name="future" value="その他"><label for="fu_8">その他</label></div>
+      </div>
+    </div>
+    <div class="q-block" id="future-other-block" style="display:none;">
+      <div class="q-label">その他の内容をご記入ください</div>
+      <textarea name="futureOther" rows="2" placeholder="自由にご記入ください"></textarea>
+    </div>
+    <div class="q-block">
+      <div class="q-label">半年後の自分に、一番変わっていてほしいことは？</div>
+      <div class="chk-grid col3">
+        <div class="chk-item"><input type="checkbox" id="ch1" name="change" value="外見・肌・スタイル"><label for="ch1">外見・肌・スタイル</label></div>
+        <div class="chk-item"><input type="checkbox" id="ch2" name="change" value="自信・自己肯定感"><label for="ch2">自信・自己肯定感</label></div>
+        <div class="chk-item"><input type="checkbox" id="ch3" name="change" value="仕事・キャリア"><label for="ch3">仕事・キャリア</label></div>
+        <div class="chk-item"><input type="checkbox" id="ch4" name="change" value="人間関係・恋愛"><label for="ch4">人間関係・恋愛</label></div>
+        <div class="chk-item"><input type="checkbox" id="ch5" name="change" value="生活習慣・健康"><label for="ch5">生活習慣・健康</label></div>
+        <div class="chk-item"><input type="checkbox" id="ch6" name="change" value="気持ちの余裕・ゆとり"><label for="ch6">気持ちの余裕・ゆとり</label></div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">施術以外で、今の自分に足りないと感じているものは？<span class="required">複数可</span></div>
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="la1" name="lacking" value="自分を大切にする時間"><label for="la1">自分を大切にする時間</label></div>
+        <div class="chk-item"><input type="checkbox" id="la2" name="lacking" value="褒めてくれる存在"><label for="la2">褒めてくれる存在</label></div>
+        <div class="chk-item"><input type="checkbox" id="la3" name="lacking" value="背中を押してくれる言葉"><label for="la3">背中を押してくれる言葉</label></div>
+        <div class="chk-item"><input type="checkbox" id="la4" name="lacking" value="自分の強みへの気づき"><label for="la4">自分の強みへの気づき</label></div>
+        <div class="chk-item"><input type="checkbox" id="la5" name="lacking" value="変わるためのきっかけ"><label for="la5">変わるためのきっかけ</label></div>
+        <div class="chk-item"><input type="checkbox" id="la6" name="lacking" value="特にない"><label for="la6">特にない</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ゴール ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">YOUR GOAL</span>
+        <span class="ja-label">施術後に手に入れたいもの</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="chk-grid">
+        <div class="chk-item"><input type="checkbox" id="go1" name="goal" value="自分の肌に自信を持ちたい"><label for="go1">自分の肌に自信を持ちたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="go2" name="goal" value="好きな服を迷わず着たい"><label for="go2">好きな服を迷わず着たい</label></div>
+        <div class="chk-item"><input type="checkbox" id="go3" name="goal" value="毎日のケアを楽にしたい"><label for="go3">毎日のケアを楽にしたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="go4" name="goal" value="パートナーに綺麗と言われたい"><label for="go4">パートナーに綺麗と言われたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="go5" name="goal" value="自己肯定感を高めたい"><label for="go5">自己肯定感を高めたい</label></div>
+        <div class="chk-item"><input type="checkbox" id="go6" name="goal" value="その他"><label for="go6">その他</label></div>
+      </div>
+    </div>
+    <div class="q-block" id="goal-other-block" style="display:none;">
+      <div class="q-label">その他の内容をご記入ください</div>
+      <textarea name="goalOther" rows="2" placeholder="自由にご記入ください"></textarea>
+    </div>
+  </div>
+
+  <!-- ── セラピストへ ── -->
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="texts">
+        <span class="en-label">MESSAGE TO YOUR THERAPIST</span>
+        <span class="ja-label">セラピストへのメッセージ</span>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">些細なことでもお気軽にどうぞ</div>
+      <textarea name="message" rows="4" placeholder="ご要望、ご不安なこと、体調など…なんでもお書きください"></textarea>
+    </div>
+  </div>
+
+  <!-- ── Submit ── -->
+
+  <div class="submit-area">
+    <div style="background:var(--gold-bg);border-left:2px solid var(--gold);padding:14px 18px;margin-bottom:20px;font-size:11px;color:var(--mid);line-height:1.9;text-align:left;max-width:560px;margin-left:auto;margin-right:auto;">
+      【同意事項】送信をもって以下にご同意いただいたものとみなします。<br>
+      ① ご記入内容は施術の安全性確保のためにのみ使用し、第三者への提供は一切行いません。<br>
+      ② 施術の効果・結果には個人差があることをご了承ください。<br>
+      ③ 当サロンはエステサロンです。性風俗・不適切なサービスは一切提供いたしません。<br>
+      　 不適切な言動・行動があった場合は、施術を中止し警察へ通報いたします。<br>
+      ④ 施術中に体調の変化を感じた際は、すぐにお申し出ください。
+    </div>
+    <button type="submit" class="btn-submit">SUBMIT — 送信する</button>
+  </div>
+
+</form>
+</div>
+
+<!-- Thank you -->
+
+<div id="thankyou" class="container">
+  <p class="ty-en">— THANK YOU —</p>
+  <h2>ご記入ありがとうございました</h2>
+  <div class="ty-deco"></div>
+  <p>
+    担当セラピストが内容を確認し、<br>
+    本日の施術に活かさせていただきます。<br><br>
+    リラックスしてお待ちください 🌿
+  </p>
+</div>
+
+<script>
+
+  // その他チェック時に自由記述欄を表示
+  const otherMap = {
+    'p12':  'parts-other-block',
+    'id8':  'ideal-other-block',
+    'tg8':  'trigger-other-block',
+    'fu_8': 'future-other-block',
+    'go6':  'goal-other-block',
+    'dz9':  'dz-other-block',
+  };
+  document.addEventListener('change', function(e) {
+    const id = e.target.id;
+    if (otherMap[id]) {
+      document.getElementById(otherMap[id]).style.display = e.target.checked ? 'block' : 'none';
+    }
+  });
+
+  // Progress bar
+  function updateProgress() {
+    const inputs = document.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked');
+    const sections = document.querySelectorAll('.section');
+    const pct = Math.min((inputs.length / 20) * 100, 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+  document.addEventListener('change', updateProgress);
+
+  // Show/hide conditional fields
+  document.addEventListener('change', function(e) {
+    // 食物アレルギー
+    const allergyChecked = document.getElementById('b5').checked;
+    document.getElementById('allergy-detail').style.display = allergyChecked ? 'block' : 'none';
+    // 薬の服用
+    const medChecked = document.getElementById('b6').checked;
+    document.getElementById('med-detail').style.display = medChecked ? 'block' : 'none';
+    // 友人紹介
+    const referralChecked = document.getElementById('vi4').checked;
+    document.getElementById('referral-detail').style.display = referralChecked ? 'block' : 'none';
+  });
+
+  // Submit — Formspree対応
+  document.getElementById('counselingForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = '送信中...';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+
+    const formData = new FormData(this);
+
+    // チェックボックスの複数選択を結合して送信
+    // 生年月日を結合
+    const by = formData.get('birthYear') || '';
+    const bm = formData.get('birthMonth') || '';
+    const bd = formData.get('birthDay') || '';
+    if (by||bm||bd) formData.set('生年月日', by+'年'+bm+'月'+bd+'日');
+    formData.delete('birthYear'); formData.delete('birthMonth'); formData.delete('birthDay');
+
+    const multiFields = ['parts','body','selfcare','delicate','trHistory','visit','ideal','trigger','mood','future','change','lacking','goal'];
+    const data = {};
+    for (let [key, val] of formData.entries()) {
+      if (multiFields.includes(key)) {
+        data[key] = data[key] ? data[key] + '、' + val : val;
+      } else {
+        data[key] = val;
+      }
+    }
+
+    try {
+      const res = await fetch('https://formspree.io/f/xojybbwa', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        document.getElementById('formContainer').style.display = 'none';
+        const ty = document.getElementById('thankyou');
+        ty.style.display = 'block';
+        ty.style.opacity = '0';
+        ty.style.transform = 'translateY(20px)';
+        ty.style.transition = 'all 0.6s ease';
+        setTimeout(() => {
+          ty.style.opacity = '1';
+          ty.style.transform = 'translateY(0)';
+        }, 50);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('progressBar').style.width = '100%';
+      } else {
+        btn.textContent = 'SUBMIT — 送信する';
+        btn.style.opacity = '1';
+        btn.disabled = false;
+        alert('送信に失敗しました。もう一度お試しください。');
+      }
+    } catch(err) {
+      btn.textContent = 'SUBMIT — 送信する';
+      btn.style.opacity = '1';
+      btn.disabled = false;
+      alert('通信エラーが発生しました。電波をご確認ください。');
+    }
+  });
+</script>
+
+<script>
+const ZIP_DB={"0600001": "北海道札幌市中央区北一条西", "0600002": "北海道札幌市中央区北二条西", "0600003": "北海道札幌市中央区北三条西", "0600004": "北海道札幌市中央区北四条西", "0600005": "北海道札幌市中央区北五条西", "0600006": "北海道札幌市中央区北六条西", "0600007": "北海道札幌市中央区北七条西", "0600008": "北海道札幌市中央区北八条西", "0600041": "北海道札幌市中央区大通東", "0600042": "北海道札幌市中央区大通西（1〜19丁目）", "0640941": "北海道札幌市中央区旭ケ丘", "0640943": "北海道札幌市中央区円山西町", "0650001": "北海道札幌市東区北一条東", "0700001": "北海道旭川市永山", "0800001": "北海道帯広市大通南", "0830000": "北海道釧路市", "0850000": "北海道函館市", "0300000": "青森県青森市", "0360000": "青森県弘前市", "0310000": "青森県八戸市", "0200000": "岩手県盛岡市", "0230000": "岩手県奥州市", "9800000": "宮城県仙台市青葉区", "9810000": "宮城県仙台市宮城野区", "9820000": "宮城県仙台市若林区", "9830000": "宮城県仙台市太白区", "9810001": "宮城県仙台市宮城野区宮城野", "9800001": "宮城県仙台市青葉区中央", "9840000": "宮城県仙台市泉区", "0100000": "秋田県秋田市", "0100001": "秋田県秋田市中通", "9900000": "山形県山形市", "9900001": "山形県山形市旅篭町", "9600000": "福島県福島市", "9650000": "福島県郡山市", "9700000": "福島県いわき市", "3100000": "茨城県水戸市", "3100001": "茨城県水戸市中央", "3050000": "茨城県つくば市", "3140000": "茨城県茨城町", "3200000": "栃木県宇都宮市", "3200001": "栃木県宇都宮市中央", "3250000": "栃木県那須塩原市", "3710000": "群馬県前橋市", "3710001": "群馬県前橋市大手町", "3700000": "群馬県高崎市", "3300000": "埼玉県さいたま市浦和区", "3310000": "埼玉県さいたま市北区", "3320000": "埼玉県さいたま市大宮区", "3360000": "埼玉県さいたま市南区", "3350000": "埼玉県川越市", "3440000": "埼玉県春日部市", "3510000": "埼玉県朝霞市", "3600000": "埼玉県熊谷市", "2600000": "神奈川県相模原市", "2610000": "千葉県千葉市美浜区", "2620000": "千葉県千葉市花見川区", "2630000": "千葉県千葉市稲毛区", "2640000": "千葉県千葉市若葉区", "2650000": "千葉県千葉市緑区", "2660000": "千葉県千葉市若葉区", "2700000": "千葉県松戸市", "2710000": "千葉県松戸市", "2730000": "千葉県船橋市", "2750000": "千葉県習志野市", "2760000": "千葉県八千代市", "2770000": "千葉県柏市", "2780000": "千葉県野田市", "2800000": "千葉県銚子市", "1000000": "東京都千代田区", "1000001": "東京都千代田区千代田", "1000002": "東京都千代田区皇居外苑", "1000003": "東京都千代田区一ツ橋", "1000004": "東京都千代田区大手町", "1000005": "東京都千代田区丸の内", "1000006": "東京都千代田区有楽町", "1000007": "東京都千代田区内幸町", "1000008": "東京都千代田区永田町", "1000011": "東京都千代田区内神田", "1000012": "東京都千代田区日比谷公園", "1000013": "東京都千代田区霞が関", "1000014": "東京都千代田区永田町", "1030000": "東京都中央区", "1030001": "東京都中央区日本橋", "1030002": "東京都中央区日本橋馬喰町", "1030003": "東京都中央区日本橋人形町", "1030004": "東京都中央区東日本橋", "1030005": "東京都中央区日本橋久松町", "1030006": "東京都中央区日本橋室町", "1030007": "東京都中央区日本橋浜町", "1030008": "東京都中央区日本橋中洲", "1040000": "東京都中央区銀座", "1040001": "東京都中央区銀座", "1040031": "東京都中央区京橋", "1040041": "東京都中央区新富", "1040042": "東京都中央区入船", "1040043": "東京都中央区湊", "1040044": "東京都中央区明石町", "1040045": "東京都中央区築地", "1040046": "東京都中央区浜離宮庭園", "1040047": "東京都中央区湊", "1040051": "東京都中央区佃", "1040052": "東京都中央区月島", "1040053": "東京都中央区晴海", "1040054": "東京都中央区勝どき", "1040055": "東京都中央区豊海町", "1050000": "東京都港区", "1050001": "東京都港区虎ノ門", "1050002": "東京都港区愛宕", "1050003": "東京都港区西新橋", "1050004": "東京都港区新橋", "1050011": "東京都港区芝公園", "1050012": "東京都港区芝大門", "1050013": "東京都港区浜松町", "1050014": "東京都港区芝", "1050021": "東京都港区東新橋", "1050022": "東京都港区海岸", "1050023": "東京都港区芝浦", "1060000": "東京都港区麻布", "1060031": "東京都港区西麻布", "1060032": "東京都港区六本木", "1060041": "東京都港区麻布台", "1060044": "東京都港区東麻布", "1060045": "東京都港区麻布十番", "1060046": "東京都港区元麻布", "1060047": "東京都港区南麻布", "1070000": "東京都港区赤坂", "1070001": "東京都港区東麻布", "1070051": "東京都港区元赤坂", "1070052": "東京都港区赤坂", "1070062": "東京都港区南青山", "1070061": "東京都港区北青山", "1070074": "東京都港区高輪", "1080000": "東京都港区白金", "1080071": "東京都港区白金台", "1080073": "東京都港区三田", "1080074": "東京都港区高輪", "1080075": "東京都港区港南", "1080076": "東京都港区芝浦", "1080077": "東京都港区港南", "1080014": "東京都港区芝", "1100000": "東京都台東区", "1100001": "東京都台東区上野公園", "1100002": "東京都台東区上野桜木", "1100003": "東京都台東区根岸", "1100004": "東京都台東区根岸", "1100005": "東京都台東区上野", "1100006": "東京都台東区池之端", "1100007": "東京都台東区根岸", "1100008": "東京都台東区池之端", "1100015": "東京都台東区東上野", "1100016": "東京都台東区台東", "1152000": "東京都新宿区", "1520000": "東京都目黒区", "1530000": "東京都大田区", "1550000": "東京都世田谷区", "1500000": "東京都渋谷区", "1500001": "東京都渋谷区神宮前", "1500002": "東京都渋谷区渋谷", "1500011": "東京都渋谷区東", "1500012": "東京都渋谷区広尾", "1500013": "東京都渋谷区恵比寿", "1500021": "東京都渋谷区恵比寿西", "1500022": "東京都渋谷区恵比寿南", "1500031": "東京都渋谷区桜丘町", "1500032": "東京都渋谷区鶯谷町", "1500033": "東京都渋谷区猿楽町", "1500034": "東京都渋谷区代官山町", "1500035": "東京都渋谷区鉢山町", "1500036": "東京都渋谷区南平台町", "1500041": "東京都渋谷区神南", "1500042": "東京都渋谷区宇田川町", "1500043": "東京都渋谷区道玄坂", "1500044": "東京都渋谷区円山町", "1500045": "東京都渋谷区神泉町", "1500046": "東京都渋谷区松濤", "1500047": "東京都渋谷区神山町", "1660000": "東京都杉並区", "1700000": "東京都豊島区", "1710000": "東京都豊島区", "1720000": "東京都練馬区", "1730000": "北区", "1740000": "東京都板橋区", "1750000": "東京都練馬区", "1760000": "東京都練馬区", "1780000": "東京都練馬区", "1800000": "東京都武蔵野市", "1820000": "東京都調布市", "1830000": "東京都府中市", "1840000": "東京都小金井市", "1850000": "東京都国分寺市", "1860000": "東京都国立市", "1870000": "東京都小平市", "1880000": "東京都東村山市", "1890000": "東京都東大和市", "1920000": "東京都八王子市", "1930000": "東京都日野市", "1940000": "東京都町田市", "1950000": "東京都多摩市", "1960000": "東京都昭島市", "1970000": "東京都福生市", "2060000": "東京都稲城市", "2200000": "神奈川県横浜市西区", "2210000": "神奈川県横浜市神奈川区", "2220000": "神奈川県横浜市港北区", "2230000": "神奈川県横浜市港南区", "2240000": "神奈川県横浜市栄区", "2250000": "神奈川県横浜市旭区", "2260000": "神奈川県横浜市緑区", "2270000": "神奈川県横浜市中区", "2280000": "神奈川県横浜市磯子区", "2300000": "神奈川県横浜市鶴見区", "2310000": "神奈川県横浜市中区", "2320000": "神奈川県横浜市南区", "2330000": "神奈川県横浜市港南区", "2340000": "神奈川県横浜市泉区", "2350000": "神奈川県横浜市瀬谷区", "2360000": "神奈川県横浜市金沢区", "2400000": "神奈川県横浜市保土ケ谷区", "2100000": "神奈川県川崎市川崎区", "2110000": "神奈川県川崎市幸区", "2120000": "神奈川県川崎市中原区", "2130000": "神奈川県川崎市高津区", "2140000": "神奈川県川崎市多摩区", "2150000": "神奈川県川崎市宮前区", "2160000": "神奈川県川崎市宮前区", "2500000": "神奈川県小田原市", "2510000": "神奈川県藤沢市", "2520000": "神奈川県藤沢市", "2530000": "神奈川県茅ヶ崎市", "2540000": "神奈川県平塚市", "2590000": "神奈川県鎌倉市", "9500000": "新潟県新潟市中央区", "9500001": "新潟県新潟市中央区学校町通", "9400000": "新潟県長岡市", "9300000": "富山県富山市", "9300001": "富山県富山市新桜町", "9200000": "石川県金沢市", "9200001": "石川県金沢市丸の内", "9100000": "福井県福井市", "9100001": "福井県福井市大手", "4000000": "山梨県甲府市", "4000001": "山梨県甲府市丸の内", "3800000": "長野県長野市", "3800001": "長野県長野市大字長野", "3900000": "長野県松本市", "5000000": "岐阜県岐阜市", "5000001": "岐阜県岐阜市今小町", "5100000": "三重県四日市市", "4200000": "静岡県静岡市葵区", "4200001": "静岡県静岡市葵区追手町", "4300000": "静岡県浜松市中区", "4300001": "静岡県浜松市中区元城町", "4100000": "静岡県沼津市", "4600000": "愛知県名古屋市中区", "4600001": "愛知県名古屋市中区三の丸", "4610000": "愛知県名古屋市東区", "4620000": "愛知県名古屋市北区", "4630000": "愛知県名古屋市西区", "4640000": "愛知県名古屋市西区", "4650000": "愛知県名古屋市名東区", "4660000": "愛知県名古屋市守山区", "4670000": "愛知県名古屋市瑞穂区", "4680000": "愛知県名古屋市天白区", "4690000": "愛知県名古屋市南区", "4700000": "愛知県名古屋市中村区", "4710000": "愛知県名古屋市港区", "4720000": "愛知県名古屋市緑区", "4800000": "愛知県豊橋市", "4840000": "愛知県豊田市", "4850000": "愛知県豊田市", "4900000": "愛知県春日井市", "5140000": "三重県津市", "5140001": "三重県津市丸之内", "5200000": "滋賀県大津市", "5200001": "滋賀県大津市打出浜", "5230000": "滋賀県草津市", "6000000": "京都府京都市上京区", "6000001": "京都府京都市上京区晴明町", "6010000": "京都府京都市北区", "6020000": "京都府京都市左京区", "6030000": "京都府京都市右京区", "6040000": "京都府京都市中京区", "6050000": "京都府京都市東山区", "6060000": "京都府京都市山科区", "6070000": "京都府京都市伏見区", "6080000": "京都府京都市南区", "6090000": "京都府京都市西京区", "6100000": "京都府京都市西京区", "6120000": "京都府宇治市", "5300000": "大阪府大阪市北区", "5300001": "大阪府大阪市北区梅田", "5300002": "大阪府大阪市北区曽根崎新地", "5300003": "大阪府大阪市北区堂島", "5300004": "大阪府大阪市北区堂島浜", "5300005": "大阪府大阪市北区中之島", "5300006": "大阪府大阪市北区鶴野町", "5300012": "大阪府大阪市北区芝田", "5300013": "大阪府大阪市北区茶屋町", "5300014": "大阪府大阪市北区鶴野町", "5300015": "大阪府大阪市北区中崎", "5300041": "大阪府大阪市北区天神橋", "5300043": "大阪府大阪市北区天満", "5300044": "大阪府大阪市北区天満", "5300045": "大阪府大阪市北区天神橋", "5300046": "大阪府大阪市北区天満", "5300047": "大阪府大阪市北区西天満", "5300051": "大阪府大阪市北区太融寺町", "5300052": "大阪府大阪市北区曽根崎", "5300053": "大阪府大阪市北区末広町", "5300054": "大阪府大阪市北区梅田", "5300055": "大阪府大阪市北区野崎町", "5300057": "大阪府大阪市北区曽根崎", "5310000": "大阪府大阪市北区", "5320000": "大阪府大阪市淀川区", "5330000": "大阪府大阪市東淀川区", "5340000": "大阪府大阪市東成区", "5350000": "大阪府大阪市旭区", "5360000": "大阪府大阪市城東区", "5370000": "大阪府大阪市鶴見区", "5380000": "大阪府大阪市中央区", "5390000": "大阪府大阪市此花区", "5400000": "大阪府大阪市中央区", "5410000": "大阪府大阪市天王寺区", "5420000": "大阪府大阪市浪速区", "5430000": "大阪府大阪市西淀川区", "5440000": "大阪府大阪市生野区", "5450000": "大阪府大阪市阿倍野区", "5460000": "大阪府大阪市住吉区", "5470000": "大阪府大阪市東住吉区", "5480000": "大阪府大阪市住之江区", "5490000": "大阪府大阪市平野区", "5500000": "大阪府大阪市西区", "5510000": "大阪府大阪市港区", "5520000": "大阪府大阪市大正区", "5530000": "大阪府大阪市西成区", "5540000": "大阪府大阪市福島区", "5550000": "大阪府大阪市此花区", "5560000": "大阪府堺市堺区", "5700000": "大阪府守口市", "5710000": "大阪府門真市", "5720000": "大阪府寝屋川市", "5730000": "大阪府枚方市", "5740000": "大阪府交野市", "5750000": "大阪府四条畷市", "5760000": "大阪府東大阪市", "5770000": "大阪府八尾市", "5780000": "大阪府柏原市", "5790000": "大阪府松原市", "5800000": "大阪府大阪狭山市", "5810000": "大阪府富田林市", "5820000": "大阪府羽曳野市", "5830000": "大阪府藤井寺市", "5840000": "大阪府南河内郡太子町", "5900000": "大阪府泉大津市", "5910000": "大阪府堺市中区", "5920000": "大阪府高石市", "5930000": "大阪府泉大津市", "5940000": "大阪府和泉市", "5950000": "大阪府岸和田市", "5960000": "大阪府岸和田市", "5970000": "大阪府貝塚市", "5980000": "大阪府泉佐野市", "5990000": "大阪府泉南市", "6500000": "兵庫県神戸市中央区", "6500001": "兵庫県神戸市中央区加納町", "6510000": "兵庫県神戸市灘区", "6520000": "兵庫県神戸市東灘区", "6530000": "兵庫県神戸市兵庫区", "6540000": "兵庫県神戸市長田区", "6550000": "兵庫県神戸市須磨区", "6560000": "兵庫県神戸市垂水区", "6570000": "兵庫県神戸市北区", "6580000": "兵庫県神戸市西区", "6600000": "兵庫県尼崎市", "6610000": "兵庫県尼崎市", "6620000": "兵庫県西宮市", "6630000": "兵庫県西宮市", "6640000": "兵庫県伊丹市", "6650000": "兵庫県宝塚市", "6660000": "兵庫県川西市", "6700000": "兵庫県姫路市", "6800000": "鳥取県鳥取市", "6300000": "奈良県奈良市", "6300001": "奈良県奈良市二条大路南", "6400000": "和歌山県和歌山市", "6400001": "和歌山県和歌山市広", "6800001": "鳥取県鳥取市東町", "6900000": "島根県松江市", "6900001": "島根県松江市殿町", "7000000": "岡山県岡山市北区", "7000001": "岡山県岡山市北区大供", "7000002": "岡山県岡山市北区内山下", "7010000": "岡山県岡山市北区", "7020000": "岡山県岡山市南区", "7030000": "岡山県岡山市中区", "7040000": "岡山県岡山市東区", "7100000": "岡山県倉敷市", "7300000": "広島県広島市中区", "7300001": "広島県広島市中区国泰寺町", "7310000": "広島県広島市東区", "7320000": "広島県広島市南区", "7330000": "広島県広島市西区", "7340000": "広島県広島市安佐南区", "7350000": "広島県広島市安佐北区", "7360000": "広島県広島市安芸区", "7370000": "広島県呉市", "7200000": "広島県福山市", "7220000": "広島県尾道市", "7240000": "広島県三原市", "7530000": "山口県山口市", "7530001": "山口県山口市滝町", "7500000": "山口県宇部市", "7440000": "山口県下関市", "7700000": "徳島県徳島市", "7700001": "徳島県徳島市大道", "7600000": "香川県高松市", "7600001": "香川県高松市番町", "7900000": "愛媛県松山市", "7900001": "愛媛県松山市一番町", "7800000": "高知県高知市", "7800001": "高知県高知市丸ノ内", "8100000": "福岡県北九州市門司区", "8110000": "福岡県北九州市小倉北区", "8120000": "福岡県北九州市小倉南区", "8130000": "福岡県北九州市若松区", "8140000": "福岡県北九州市八幡東区", "8150000": "福岡県北九州市八幡西区", "8160000": "福岡県北九州市戸畑区", "8190000": "福岡県北九州市八幡西区", "8200000": "福岡県福岡市博多区", "8210000": "福岡県福岡市東区", "8220000": "福岡県福岡市中央区", "8230000": "福岡県福岡市早良区", "8240000": "福岡県福岡市城南区", "8250000": "福岡県福岡市南区", "8260000": "福岡県福岡市西区", "8270000": "福岡県福岡市西区", "8300000": "福岡県久留米市", "8340000": "福岡県八女市", "8400000": "佐賀県佐賀市", "8400001": "佐賀県佐賀市駅前中央", "8500000": "長崎県長崎市", "8500001": "長崎県長崎市江戸町", "8600000": "熊本県熊本市中央区", "8600001": "熊本県熊本市中央区手取本町", "8610000": "熊本県熊本市東区", "8620000": "熊本県八代市", "8630000": "熊本県熊本市南区", "8640000": "熊本県熊本市北区", "8700000": "大分県大分市", "8700001": "大分県大分市府内町", "8800000": "宮崎県宮崎市", "8800001": "宮崎県宮崎市橘通東", "8900000": "鹿児島県鹿児島市", "8900001": "鹿児島県鹿児島市山下町", "9000000": "沖縄県那覇市", "9000001": "沖縄県那覇市泉崎", "9010000": "沖縄県豊見城市", "9020000": "沖縄県宜野湾市", "9030000": "沖縄県浦添市", "9040000": "沖縄県沖縄市", "9050000": "沖縄県うるま市", "9070000": "沖縄県名護市", "7370001": "広島県呉市中央", "7370002": "広島県呉市中通", "7370003": "広島県呉市幸町", "7370004": "広島県呉市西中央", "7370011": "広島県呉市海岸通", "7370012": "広島県呉市清水", "7370013": "広島県呉市清水", "7370014": "広島県呉市本通", "7370021": "広島県呉市宝町", "7370022": "広島県呉市昭和町", "7370023": "広島県呉市朝日町", "7370024": "広島県呉市三条", "7370025": "広島県呉市吉浦町", "7370026": "広島県呉市吉浦", "7370027": "広島県呉市吉浦中町", "7370028": "広島県呉市吉浦北", "7370041": "広島県呉市阿賀中央", "7370042": "広島県呉市阿賀南", "7370043": "広島県呉市阿賀北", "7370044": "広島県呉市阿賀", "7370051": "広島県呉市焼山北", "7370052": "広島県呉市焼山中央", "7370053": "広島県呉市焼山南", "7370061": "広島県呉市広古新開", "7370062": "広島県呉市広多賀谷", "7370063": "広島県呉市広白石", "7370064": "広島県呉市広白戸", "7371000": "広島県呉市倉橋町", "7371100": "広島県呉市豊浜町", "7371200": "広島県呉市豊町", "7372000": "広島県呉市下蒲刈町", "7373000": "広島県呉市蒲刈町", "7374000": "広島県呉市音戸町", "7375000": "広島県呉市川尻町"};
+function zipLookup(val){
+  var zip=val.replace(/[^0-9]/g,'');
+  var st=document.getElementById('zipStatus');
+  var field=document.getElementById('addressAuto');
+  st.textContent='入力中: [' + zip + '] 長さ:' + zip.length;
+  if(zip.length<7){return;}
+  var addr=ZIP_DB[zip];
+  st.textContent='検索: [' + zip + '] → ' + (addr||'なし') + ' / DB件数:' + Object.keys(ZIP_DB).length;
+  if(addr){
+    field.value=addr;
+    field.readOnly=true;
+    field.style.background='var(--gold-bg)';
+    st.textContent='✓ 自動入力しました';
+    st.style.color='var(--gold)';
+    document.getElementById('addressDetail').focus();
+  } else {
+    field.value='';
+    field.readOnly=false;
+    field.style.background='var(--white)';
+    field.placeholder='都道府県・市区町村をご入力ください';
+    st.textContent='見つかりません(zip=['+zip+'])';
+    st.style.color='var(--silver)';
+    field.focus();
+  }
+}
+</script>
+
+</body>
+</html>
